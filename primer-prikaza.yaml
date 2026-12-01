@@ -1,0 +1,24 @@
+# Jedan prikaz table. U uređivaču celog dashboarda dodaj ga kao stavku pod views.
+title: Sat
+path: sat
+type: panel
+cards:
+  - type: custom:sumeteo-weather-clock
+    # dashboard_path: /lovelace/pocetna  # Opciono odredište na dodir
+    entities:
+      temp: sensor.sumeteo_temperature
+      sky: sensor.sumeteo_sky_description
+      code: sensor.sumeteo_icon_value
+      humidity: sensor.sumeteo_humidity
+      wind: sensor.sumeteo_wind_speed
+      direction: sensor.sumeteo_wind_direction  # stepeni, 0–360
+      pressure: sensor.sumeteo_pressure
+      rain: sensor.sumeteo_precipitation_current
+      sun: sun.sun
+      # Zameni null svojim entitetom ako ga koristiš.
+      uv: null        # npr. sensor.openuv_current_uv_index
+      aqi: null       # brojčani US AQI, npr. sensor.air_quality_index
+      forecast: null  # npr. weather.forecast_home sa dnevnom prognozom
+      alarm: null     # npr. binary_sensor.meteoalarm za tvoju regiju
+      label: null     # opcioni tekst upozorenja ako alarm nema odgovarajući event
+      color: null     # opciona boja upozorenja ako alarm nema awareness_level
